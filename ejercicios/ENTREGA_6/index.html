@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baraja de cartas</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <main class="contenedor">
+        <h1>Baraja de cartas</h1>
+        <p class="descripcion">Crea, baraja, corta y roba cartas de una baraja francesa.</p>
+
+        <section class="zona-mazo">
+            <div class="mazo">
+                <div class="carta-dorso" id="mazoVisual" aria-label="Mazo de cartas"></div>
+                <p id="cartasRestantes">Cartas restantes: 0</p>
+            </div>
+
+            <div class="panel">
+                <h2>Cartas robadas</h2>
+                <div id="cartasRobadas" class="cartas-robadas">
+                    <p class="mensaje-vacio">Todavía no has robado ninguna carta.</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="botones">
+            <button id="crear">Crear</button>
+            <button id="barajar">Barajar</button>
+            <button id="cortar">Cortar</button>
+            <button id="robar">Robar</button>
+        </div>
+
+        <p id="mensaje" class="mensaje" aria-live="polite">Pulsa «Crear» para comenzar.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,129 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: Arial, Helvetica, sans-serif;
+    background: #eef1f5;
+    color: #202936;
+}
+
+.contenedor {
+    width: min(1100px, 94%);
+    margin: 35px auto;
+    padding: 28px;
+    background: white;
+    border-radius: 14px;
+    box-shadow: 0 5px 22px rgba(0, 0, 0, 0.09);
+}
+
+h1, h2 { text-align: center; }
+h1 { margin-top: 0; }
+.descripcion { text-align: center; color: #687386; }
+
+.zona-mazo {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 28px;
+    margin-top: 30px;
+}
+
+.mazo {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 18px;
+    background: #f5f7fa;
+    border-radius: 12px;
+}
+
+.carta-dorso {
+    width: 130px;
+    height: 185px;
+    border: 7px solid white;
+    border-radius: 9px;
+    background:
+        repeating-linear-gradient(45deg, transparent 0 7px, rgba(255,255,255,.22) 7px 9px),
+        repeating-linear-gradient(-45deg, #173e72 0 8px, #24558e 8px 16px);
+    box-shadow: 2px 4px 9px rgba(0,0,0,.25);
+}
+
+.panel {
+    min-width: 0;
+    padding: 18px;
+    background: #f5f7fa;
+    border-radius: 12px;
+}
+
+.cartas-robadas {
+    min-height: 220px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    border: 2px dashed #cbd2dc;
+    border-radius: 10px;
+}
+
+.carta-robada {
+    width: 100px;
+    height: 140px;
+    object-fit: contain;
+    background: white;
+    border-radius: 6px;
+    box-shadow: 1px 3px 7px rgba(0,0,0,.18);
+}
+
+.carta-texto {
+    width: 100px;
+    height: 140px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 10px;
+    border: 1px solid #bbb;
+    border-radius: 6px;
+    background: white;
+    font-size: 19px;
+}
+
+.rojo { color: #c62828; }
+.negro { color: #222; }
+.mensaje-vacio { color: #7a8492; }
+
+.botones {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 28px;
+}
+
+button {
+    border: 0;
+    border-radius: 7px;
+    padding: 12px 23px;
+    color: white;
+    background: #24558e;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+button:hover { background: #173e72; }
+button:disabled { background: #aab3bf; cursor: not-allowed; }
+
+.mensaje {
+    min-height: 22px;
+    text-align: center;
+    color: #526071;
+    margin-bottom: 0;
+}
+
+@media (max-width: 650px) {
+    .zona-mazo { grid-template-columns: 1fr; }
+    .contenedor { padding: 18px; }
+}
