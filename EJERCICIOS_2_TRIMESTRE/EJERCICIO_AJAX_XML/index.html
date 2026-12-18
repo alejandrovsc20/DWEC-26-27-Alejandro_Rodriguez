@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Buscador de personas (AJAX)</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 480px;
+            margin: 40px auto;
+            padding: 0 16px;
+        }
+        label { display: block; margin-bottom: 6px; font-weight: bold; }
+        #buscador, #resultados { width: 100%; box-sizing: border-box; font-size: 1rem; }
+        #buscador { padding: 8px; }
+        #resultados { margin-top: 4px; display: none; }
+        #mensaje { color: #b00020; margin-top: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Buscador de personas</h1>
+
+    <form onsubmit="return false;">
+        <label for="buscador">Buscar por DNI, nombre o apellidos:</label>
+        <input type="text" id="buscador" autocomplete="off" placeholder="Escribe aquí...">
+
+        <select id="resultados" multiple size="8"></select>
+    </form>
+
+    <p id="mensaje"></p>
+
+    <script>
+        var buscador = document.getElementById("buscador");
+        var resultados = document.getElementById("resultados");
+        var mensaje = document.getElementById("mensaje");
+
+        buscador.addEventListener("input", buscar);
+
+        resultados.addEventListener("dblclick", function () {
+            var opcion = resultados.selectedOptions[0];
+            if (opcion) {
+                buscador.value = opcion.text;
+                ocultarListado();
+            }
+        });
+
+        function ocultarListado() {
+            resultados.style.display = "none";
+            resultados.innerHTML = "";
+        }
+
+        function buscar() {
+            var texto = buscador.value.trim().toLowerCase();
+            mensaje.textContent = "";
+
+            if (texto === "") {
+                ocultarListado();
+                return;
+            }
+
+            var xhr = new XMLHttpRequest();
+            xhr.open("GET", "personal.xml", true);
+
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState !== 4) return;
+
+                if (buscador.value.trim().toLowerCase() !== texto) return;
+
+                if (xhr.status === 200 && xhr.responseXML) {
+                    mostrarResultados(xhr.responseXML, texto);
+                } else {
+                    ocultarListado();
+                    mensaje.textContent = "No se pudo cargar personal.xml. " +
+                        "Abre la página con un servidor local (Live Server).";
+                }
+            };
+
+            xhr.send();
+        }
+        function getTexto(persona, etiqueta) {
+            var nodo = persona.getElementsByTagName(etiqueta)[0];
+            return nodo ? nodo.textContent.trim() : "";
+        }
+
+        function mostrarResultados(xml, texto) {
+            var personas = xml.getElementsByTagName("persona");
+            resultados.innerHTML = "";
+
+            for (var i = 0; i < personas.length; i++) {
+                var p = personas[i];
+                var dni = p.getAttribute("dni");
+                var nombre = getTexto(p, "nombre");
+                var apellido1 = getTexto(p, "apellido1");
+                var apellido2 = getTexto(p, "apellido2");
+
+                var coincide =
+                    dni.toLowerCase().indexOf(texto) !== -1 ||
+                    nombre.toLowerCase().indexOf(texto) !== -1 ||
+                    apellido1.toLowerCase().indexOf(texto) !== -1 ||
+                    apellido2.toLowerCase().indexOf(texto) !== -1;
+
+                if (coincide) {
+                    var opcion = document.createElement("option");
+                    opcion.value = dni;
+                    opcion.text = dni + " - " + nombre + " " + apellido1 + " " + apellido2;
+                    resultados.appendChild(opcion);
+                }
+            }
+
+            if (resultados.options.length > 0) {
+                resultados.style.display = "block";
+            } else {
+                resultados.style.display = "none";
+            }
+        }
+    </script>
+</body>
+</html>
